@@ -1,0 +1,749 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVA · Gluten Free — Opciones Saladas Artesanales</title>
+    <meta name="description" content="BRAVA es la línea de opciones saladas gluten free de The Fit Cake Factory. Tartas, empanadas, pizzas y más — sin TACC, con ingredientes naturales. Envíos en CABA y GBA.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="adbar" id="adbar">
+    <div class="adbar-inner">
+        <span class="adbar-msg active">Realizamos envíos en CABA y GBA. 🫒</span>
+        <span class="adbar-msg">Envío GRATIS en compras mayores a $250.000 🚚</span>
+        <span class="adbar-msg">Todo sin TACC · Gluten Free certificado ✅</span>
+    </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+    <div class="header-inner">
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- Logo -->
+        <a href="#" class="logo-link logo-text-link" aria-label="BRAVA – Inicio">
+            <span class="logo-brava">BRAVA</span>
+            <span class="logo-gf">GLUTEN FREE</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="nav-desktop" aria-label="Navegación principal">
+            <ul>
+                <li><a href="#" class="nav-link active">Inicio</a></li>
+                <li><a href="#tartas" class="nav-link">Opción 1</a></li>
+                <li><a href="#empanadas" class="nav-link">Opción 2</a></li>
+                <li><a href="#pizzas" class="nav-link">Opción 3</a></li>
+                <li><a href="#productos" class="nav-link">Ver todo</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Header icons -->
+        <div class="header-icons">
+            <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="20" height="20"><path d="M389.68,359.13A204,204,0,0,0,435.2,230.4c0-113.11-91.69-204.8-204.8-204.8S25.6,117.29,25.6,230.4s91.69,204.8,204.8,204.8a204.13,204.13,0,0,0,142-57.19L486.69,492.34l18.1-18.1ZM230.4,409.6A179.2,179.2,0,1,1,409.6,230.4,179.2,179.2,0,0,1,230.4,409.6Z"/></svg>
+            </button>
+            <button class="icon-btn" id="loginBtn" aria-label="Mi cuenta">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="20" height="20"><path d="M384,281.6H128A102.41,102.41,0,0,0,25.6,384V512H486.4V384A102.41,102.41,0,0,0,384,281.6Zm76.8,204.8H51.2V384A76.79,76.79,0,0,1,128,307.2H384A76.79,76.79,0,0,1,460.8,384ZM256,256A128,128,0,1,0,128,128,128,128,0,0,0,256,256Zm0-230.4A102.4,102.4,0,1,1,153.6,128,102.41,102.41,0,0,1,256,25.6Z"/></svg>
+            </button>
+            <button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="20" height="20"><path d="M371.2 128v-14.2C371.2 50.87 319.43.2 256 .2S140.8 50.87 140.8 113.8V128H51.2v281.6c0 56.55 45.85 102.4 102.4 102.4h204.8c56.55 0 102.4-45.85 102.4-102.4V128h-89.6Zm-204.8-14.2c0-48.41 39.92-88 89.6-88s89.6 39.59 89.6 88V128H166.4v-14.2Zm268.8 295.8c0 42.42-34.39 76.8-76.8 76.8H153.6c-42.42 0-76.8-34.38-76.8-76.8v-256h64v89.8h25.6v-89.8h179.2v89.8h25.6v-89.8h64v256Z"/></svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+        <div class="search-bar-wrap">
+            <div class="search-inner">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="18" height="18" class="search-icon-inner"><path d="M389.68,359.13A204,204,0,0,0,435.2,230.4c0-113.11-91.69-204.8-204.8-204.8S25.6,117.29,25.6,230.4s91.69,204.8,204.8,204.8a204.13,204.13,0,0,0,142-57.19L486.69,492.34l18.1-18.1ZM230.4,409.6A179.2,179.2,0,1,1,409.6,230.4,179.2,179.2,0,0,1,230.4,409.6Z"/></svg>
+                <input type="search" placeholder="¿Qué estás buscando?" id="searchInput" aria-label="Buscar productos" autocomplete="off">
+                <button class="search-close" id="searchClose" aria-label="Cerrar búsqueda">✕</button>
+            </div>
+            <!-- Live results -->
+            <div class="search-results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda"></div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">✕</button>
+    <ul>
+        <li><a href="#" class="mobile-nav-link active">Inicio</a></li>
+        <li><a href="#tartas" class="mobile-nav-link">Opción 1</a></li>
+        <li><a href="#empanadas" class="mobile-nav-link">Opción 2</a></li>
+        <li><a href="#pizzas" class="mobile-nav-link">Opción 3</a></li>
+        <li><a href="#productos" class="mobile-nav-link">Ver todo</a></li>
+        <li><a href="#contacto" class="mobile-nav-link">Contacto</a></li>
+    </ul>
+    <div class="mobile-menu-social">
+        <a href="https://instagram.com/brava.glutenfree" target="_blank" rel="noopener" class="social-link-mobile" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            @brava.glutenfree
+                </a>
+    </div>
+</nav>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero-section" aria-label="Hero principal">
+    <div class="hero-slider" id="heroSlider">
+                <!-- Slide 1: BRAVA Logo (temporal) -->
+        <div class="hero-slide active">
+            <div class="hero-slide-bg" style="background: radial-gradient(ellipse at 30% 50%, #2d1a0e 0%, #111 70%)"></div>
+            <div class="hero-content hero-content-logo">
+                <div class="hero-logo-block">
+                    <div class="hero-logo-wrap">
+                        <img src="images/bravaLogo.jpeg" alt="BRAVA Gluten Free" class="hero-logo-img">
+                    </div>
+                    <p class="hero-logo-tag">Gluten Free · Sin TACC · Artesanal</p>
+                    <a href="#productos" class="btn btn-primary hero-cta">Ver la carta</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+            <div class="hero-slide-bg" style="background: linear-gradient(135deg, #1a0f08 0%, #2d1a0e 50%, #111 100%); display:flex; align-items:center; justify-content:center;">
+                <div class="hero-slide-visual">🎂</div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">Sabor auténtico</p>
+                    <h2 class="hero-title">Lo salado también<br>puede ser libre</h2>
+                    <p class="hero-subtitle">1 · 2 · 3 sin TACC</p>
+                    <a href="#productos" class="btn btn-primary hero-cta">Explorar carta</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+            <div class="hero-slide-bg" style="background: linear-gradient(135deg, #0e1a0a 0%, #1a2d0e 50%, #111 100%); display:flex; align-items:center; justify-content:center;">
+                <div class="hero-slide-visual">🌿</div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">100% Gluten Free</p>
+                    <h2 class="hero-title">Ingredientes reales,<br>sin compromiso</h2>
+                    <p class="hero-subtitle">Elaborado con harinas naturales certificadas</p>
+                    <a href="#tartas" class="btn btn-primary hero-cta">Ver tartas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="hero-controls">
+        <button class="hero-prev" id="heroPrev" aria-label="Slide anterior">
+            <svg viewBox="0 0 256 512" fill="currentColor" width="16"><path d="M210.72,256,15,60.25l18.11-18.1L246.93,256,33.08,469.85,15,451.75Z" transform="scale(-1,1) translate(-256,0)"/></svg>
+        </button>
+        <div class="hero-dots" id="heroDots">
+            <button class="hero-dot active" aria-label="Slide 1"></button>
+            <button class="hero-dot" aria-label="Slide 2"></button>
+            <button class="hero-dot" aria-label="Slide 3"></button>
+        </div>
+        <button class="hero-next" id="heroNext" aria-label="Siguiente slide">
+            <svg viewBox="0 0 256 512" fill="currentColor" width="16"><path d="M210.72,256,15,60.25l18.11-18.1L246.93,256,33.08,469.85,15,451.75Z"/></svg>
+        </button>
+    </div>
+</section>
+
+<!-- ============ SERVICES / INFO BANNERS ============ -->
+<section class="services-section" data-store="banner-services" aria-label="Servicios de envío">
+    <div class="services-container">
+        <div class="service-item" data-transition="fade-in-up">
+            <div class="service-icon">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="40" height="40"><path d="M471.67,260.77l-39.3-58.95a28.46,28.46,0,0,0-23.67-12.66H348.44V140.8A28.44,28.44,0,0,0,320,112.36H64A28.44,28.44,0,0,0,35.56,140.8V345.6A28.44,28.44,0,0,0,64,374H76.94a63.92,63.92,0,0,0,127.72,0h77.08a63.92,63.92,0,0,0,127.72,0H448a28.44,28.44,0,0,0,28.44-28.44V276.55A28.52,28.52,0,0,0,471.67,260.77ZM140.8,429.51a58.31,58.31,0,1,1,58.31-58.31A58.31,58.31,0,0,1,140.8,429.51Zm204.8,0a58.31,58.31,0,1,1,58.31-58.31A58.31,58.31,0,0,1,345.6,429.51Z"/></svg>
+            </div>
+            <h3>Envíos a Todo CABA y GBA</h3>
+            <p>Llegamos a toda la Ciudad y el Gran Buenos Aires</p>
+        </div>
+        <div class="service-item" data-transition="fade-in-up">
+            <div class="service-icon">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="40" height="40"><path d="M439.47 132.27H408.03C415.63 121.55 420.27 108.35 420.27 93.87C420.27 58.59 393.55 29.87 360.67 29.87C326.83 29.87 307.23 50.19 273.07 106.51C238.91 50.19 219.31 29.87 185.47 29.87C152.59 29.87 125.87 58.59 125.87 93.87C125.87 108.35 130.51 121.55 138.11 132.27H106.67C85.47 132.27 68.27 149.47 68.27 170.67V247.47C68.27 254.51 74.03 260.27 81.07 260.27H93.87V375.47C93.87 396.67 111.07 413.87 132.27 413.87H413.87C435.07 413.87 452.27 396.67 452.27 375.47V260.27H465.07C472.11 260.27 477.87 254.51 477.87 247.47V170.67C477.87 149.47 460.67 132.27 439.47 132.27Z"/></svg>
+            </div>
+            <h3>Envío GRATIS</h3>
+            <p>En compras mayores a $250.000 a todo CABA y GBA</p>
+        </div>
+        <div class="service-item" data-transition="fade-in-up">
+            <div class="service-icon">
+                <svg viewBox="0 0 512 512" fill="currentColor" width="40" height="40"><path d="M256,.28C114.62.28,0,114.89,0,256.28s114.62,256,256,256,256-114.62,256-256S397.38.28,256,.28ZM268.8,396.68V422.68H243.2V396.68a128,128,0,0,1,0-256V114.68H268.8v26a128,128,0,0,1,0,256ZM256,345.48a89.2,89.2,0,1,0-89.2-89.2A89.3,89.3,0,0,0,256,345.48Z"/></svg>
+            </div>
+            <h3>Envío en el día</h3>
+            <p>Únicamente productos congelados ❄️</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WELCOME MESSAGE ============ -->
+<section class="welcome-section" data-store="home-welcome-message">
+    <div class="welcome-inner">
+        <h2 class="welcome-title">Salado, libre y sin límites</h2>
+        <p class="welcome-text">En BRAVA creemos que una alimentación libre de gluten no significa renunciar al sabor. Cada tarta, empanada y pizza que hacemos es puro placer artesanal, elaborada con harinas naturales certificadas y los mejores ingredientes.</p>
+    </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="products-section" id="productos" data-store="home-products-featured" aria-label="Productos destacados">
+    <div class="products-container">
+        <h2 class="section-title">LOS DESTACADOS</h2>
+        <div class="products-grid" id="productsGrid">
+
+            <!-- Product 1: Avellana Dream -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Avellana Dream">
+                        <img src="images/product_avellana.jpg" alt="Avellana Dream" class="product-img product-img-main" loading="lazy">
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-offer">50% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Avellana Dream" data-price="29900" aria-label="Comprar Avellana Dream">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Avellana Dream</a>
+                    <div class="product-pricing">
+                        <span class="price-compare">$59.900</span>
+                        <span class="price-current">$29.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Tamaño:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">14 cm</button>
+                            <button class="variant-btn">18 cm</button>
+                            <button class="variant-btn">22 cm</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 2: Cheesecake Pistacchio -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Cheesecake Pistacchio">
+                        <img src="images/product_cheesecake.jpg" alt="Cheesecake Pistacchio" class="product-img product-img-main" loading="lazy">
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-offer">57% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Cheesecake Pistacchio" data-price="29900" aria-label="Comprar Cheesecake Pistacchio">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Cheesecake Pistacchio</a>
+                    <div class="product-pricing">
+                        <span class="price-compare">$68.900</span>
+                        <span class="price-current">$29.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Tamaño:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">14 cm</button>
+                            <button class="variant-btn">18 cm</button>
+                            <button class="variant-btn">22 cm</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 3: Torta Chocolate Vegan -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Torta Chocolate Vegan">
+                        <img src="images/product_choco.jpg" alt="Torta Chocolate Vegan" class="product-img product-img-main" loading="lazy">
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-new">NUEVO</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Torta Chocolate Vegan" data-price="34900" aria-label="Comprar Torta Chocolate Vegan">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Torta Chocolate Vegan</a>
+                    <div class="product-pricing">
+                        <span class="price-current">$34.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Tamaño:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">14 cm</button>
+                            <button class="variant-btn">18 cm</button>
+                            <button class="variant-btn">22 cm</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 4: Keto Berry Cheesecake -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Keto Berry Cheesecake">
+                        <img src="images/product_keto.jpg" alt="Keto Berry Cheesecake" class="product-img product-img-main" loading="lazy">
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-offer">40% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Keto Berry Cheesecake" data-price="32900" aria-label="Comprar Keto Berry Cheesecake">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Keto Berry Cheesecake</a>
+                    <div class="product-pricing">
+                        <span class="price-compare">$54.900</span>
+                        <span class="price-current">$32.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Tamaño:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">14 cm</button>
+                            <button class="variant-btn">18 cm</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 5: Tarta Plant Based -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Tarta Plant Based">
+                        <img src="images/product_plantbased.jpg" alt="Tarta Plant Based" class="product-img product-img-main" loading="lazy">
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-offer">45% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Tarta Plant Based" data-price="27900" aria-label="Comprar Tarta Plant Based">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Tarta Plant Based</a>
+                    <div class="product-pricing">
+                        <span class="price-compare">$50.900</span>
+                        <span class="price-current">$27.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Tamaño:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">14 cm</button>
+                            <button class="variant-btn">18 cm</button>
+                            <button class="variant-btn">22 cm</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 6: Brownie Fit -->
+            <article class="product-card" data-transition="fade-in-up">
+                <div class="product-image-wrap">
+                    <a href="#" class="product-img-link" aria-label="Ver Brownie Fit Box">
+                        <div class="product-img-placeholder" style="background: linear-gradient(135deg, #2d0e0e 0%, #200a0a 100%)">
+                            <span style="font-size: 60px; display: block; text-align: center; padding-top: 60px;">🍫</span>
+                        </div>
+                    </a>
+                    <div class="product-labels">
+                        <span class="label-new">HOT</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-buy add-to-cart-btn" data-product="Brownie Fit Box" data-price="18900" aria-label="Comprar Brownie Fit Box">Comprar</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="#" class="product-name">Brownie Fit Box</a>
+                    <div class="product-pricing">
+                        <span class="price-current">$18.900</span>
+                    </div>
+                    <div class="product-variants">
+                        <span class="variant-label">Cantidad:</span>
+                        <div class="variant-options">
+                            <button class="variant-btn active">6 u.</button>
+                            <button class="variant-btn">12 u.</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+        <div class="see-all-btn-wrap">
+            <a href="#" class="btn btn-outline-primary" id="verTodoBtn">Ver todos los productos</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CATEGORIES BANNER ============ -->
+<section class="categories-section" aria-label="Categorías de productos">
+    <div class="categories-container">
+        <div class="category-item" id="tartas">
+            <div class="category-bg" style="background: linear-gradient(135deg, #1a1208 0%, #2d2010 100%)">
+                <span class="cat-emoji">🥧</span>
+            </div>
+            <div class="category-overlay">
+                <h3 class="category-name">1</h3>
+                <a href="#" class="category-link">Ver colección</a>
+            </div>
+        </div>
+        <div class="category-item" id="empanadas">
+            <div class="category-bg" style="background: linear-gradient(135deg, #0e1a2d 0%, #0a1220 100%)">
+                <span class="cat-emoji">🫔</span>
+            </div>
+            <div class="category-overlay">
+                <h3 class="category-name">2</h3>
+                <a href="#" class="category-link">Ver colección</a>
+            </div>
+        </div>
+        <div class="category-item" id="pizzas">
+            <div class="category-bg" style="background: linear-gradient(135deg, #2d0e0e 0%, #200a0a 100%)">
+                <span class="cat-emoji">🍕</span>
+            </div>
+            <div class="category-overlay">
+                <h3 class="category-name">3</h3>
+                <a href="#" class="category-link">Ver colección</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ INSTITUTIONAL MESSAGE ============ -->
+<section class="institutional-section" data-store="home-institutional-message" aria-label="Mensaje institucional">
+    <div class="institutional-inner">
+        <p class="institutional-eyebrow">Nuestra filosofía</p>
+        <h2 class="institutional-title">BRAVA</h2>
+        <p class="institutional-text">Somos la línea 100% Gluten Free de The Fit Cake Factory. Creemos que la celiaquía no debería limitar el placer de comer rico. Por eso elaboramos cada producto con harinas naturales certificadas sin TACC, ingredientes frescos y todo el amor artesanal de siempre.</p>
+        <a href="#contacto" class="btn btn-outline-accent">Conocenos más</a>
+    </div>
+</section>
+
+<!-- ============ PROMO BANNER ============ -->
+<section class="promo-banner-section" data-store="home-banner-promotional" aria-label="Banner promocional">
+    <div class="promo-banner-inner">
+        <div class="promo-content">
+            <h2 class="promo-title">PEDIDOS<br>ESPECIALES</h2>
+            <p class="promo-text">¿Querés una bandeja de empanadas para tu evento o una tarta personalizada? Hacemos pedidos especiales sin TACC a medida.</p>
+            <a href="#contacto" class="btn btn-primary promo-cta">Consultar ahora</a>
+        </div>
+        <div class="promo-visual">
+            <div class="promo-emoji-stack">
+                <span>🎂</span>
+                <span>🌿</span>
+                <span>✨</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ NEWS / INFO BANNERS ============ -->
+<section class="news-section" data-store="home-banner-news" aria-label="Novedades">
+    <div class="news-container">
+        <h2 class="section-title-center">Novedades</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-icon">🚚</div>
+                <h3 class="news-card-title">Nueva zona de envíos</h3>
+                <p class="news-card-text">Ahora llegamos a más barrios de CABA y todo el Gran Buenos Aires. Consultá tu código postal.</p>
+                <a href="#contacto" class="btn btn-primary news-btn">Ver más</a>
+            </div>
+            <div class="news-card">
+                <div class="news-icon">🎁</div>
+                <h3 class="news-card-title">Temporada de regalos</h3>
+                <p class="news-card-text">Armamos combos especiales para regalar. La opción más saludable y deliciosa del mercado.</p>
+                <a href="#productos" class="btn btn-primary news-btn">Ver combos</a>
+            </div>
+            <div class="news-card news-card-cta">
+                <p class="news-cta-text">¿Primera compra?</p>
+                <h3 class="news-cta-title">10% OFF</h3>
+                <p class="news-cta-sub">en tu primer pedido</p>
+                <a href="#productos" class="btn btn-primary news-btn">Aprovechar</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section class="contact-section" id="contacto" aria-label="Contacto">
+    <div class="contact-inner">
+        <div class="contact-info">
+            <h2 class="contact-title">Hablemos</h2>
+            <p class="contact-subtitle">¿Tenés dudas sobre un pedido o querés una propuesta personalizada sin TACC? Escribinos.</p>
+            <div class="contact-links">
+                <a href="https://wa.me/5491100000000" target="_blank" rel="noopener" class="contact-link" aria-label="WhatsApp">
+                    <svg viewBox="0 0 512 512" fill="currentColor" width="22" height="22"><path d="M84,243.05c0-97.94,79.69-177.63,177.63-177.63a176.32,176.32,0,0,1,125.62,52.09c33.47,33.55,53.66,78.11,53.66,125.62,0,98-81.46,177.62-179.28,177.62h-.08a177.16,177.16,0,0,1-83.9-21.06L81.29,425l25.79-94.16A177.8,177.8,0,0,1,84,243.05Z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="https://instagram.com/brava.glutenfree" target="_blank" rel="noopener" class="contact-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    @brava.glutenfree
+                </a>
+            </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="contactName">Nombre</label>
+                <input type="text" id="contactName" name="name" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="contactMsg">Mensaje</label>
+                <textarea id="contactMsg" name="message" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Enviar mensaje</button>
+            <p class="form-success" id="formSuccess" style="display:none;">✅ ¡Mensaje enviado! Te respondemos a la brevedad.</p>
+        </form>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" aria-label="Pie de página">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <a href="#" class="footer-logo-text" aria-label="BRAVA – Inicio">
+                    <span class="footer-logo-brava">BRAVA</span>
+                    <span class="footer-logo-line"></span>
+                    <span class="footer-logo-gf">GLUTEN FREE</span>
+                    <span class="footer-logo-sub">by The Fit Cake Factory</span>
+                </a>
+            </div>
+            <p class="footer-tagline">Lo salado, libre y sin TACC.</p>
+            <div class="footer-social">
+                <a href="https://instagram.com/brava.glutenfree" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://wa.me/5491100000000" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">
+                    <svg viewBox="0 0 512 512" fill="currentColor" width="20" height="20"><path d="M84,243.05c0-97.94,79.69-177.63,177.63-177.63a176.32,176.32,0,0,1,125.62,52.09c33.47,33.55,53.66,78.11,53.66,125.62,0,98-81.46,177.62-179.28,177.62h-.08a177.16,177.16,0,0,1-83.9-21.06L81.29,425l25.79-94.16A177.8,177.8,0,0,1,84,243.05ZM261.61,71.11c-94.79,0-171.94,77.14-171.94,171.94a172.06,172.06,0,0,0,22.93,86l.59,1L89.38,417l89-23.37,1,.54a171.37,171.37,0,0,0,82.17,20.91h.08c94.75,0,173.59-77.17,173.59-171.93,0-45.87-19.49-89-52-121.6A170.62,170.62,0,0,0,261.61,71.11Z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-nav-group">
+            <h4 class="footer-nav-title">Categorías</h4>
+            <ul class="footer-nav-list">
+                <li><a href="#tartas">1</a></li>
+                <li><a href="#empanadas">2</a></li>
+                <li><a href="#pizzas">3</a></li>
+                <li><a href="#productos">Ver todo</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-nav-group">
+            <h4 class="footer-nav-title">Info</h4>
+            <ul class="footer-nav-list">
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#">Preguntas frecuentes</a></li>
+                <li><a href="#">Política de envíos</a></li>
+                <li><a href="#">Términos y condiciones</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-nav-group">
+            <h4 class="footer-nav-title">Envíos</h4>
+            <ul class="footer-nav-list">
+                <li><a href="#">CABA y GBA</a></li>
+                <li><a href="#">Envío en el día</a></li>
+                <li><a href="#">Envío gratis +$250.000</a></li>
+            </ul>
+            <div class="footer-payments">
+                <span class="payment-tag">💳 Tarjeta</span>
+                <span class="payment-tag">💰 Efectivo</span>
+                <span class="payment-tag">🔄 Transferencia</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p class="footer-copy">© 2024 BRAVA Gluten Free · by The Fit Cake Factory · Todos los derechos reservados</p>
+            <p class="footer-credit">Hecho con ❤️ en Buenos Aires</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-overlay" id="loginOverlay"></div>
+<aside class="login-drawer" id="loginDrawer" aria-label="Iniciar sesión" role="dialog">
+    <div class="login-drawer-header">
+        <h2 id="loginDrawerTitle">Mi cuenta</h2>
+        <button class="drawer-close-btn" id="loginClose" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="login-tabs">
+        <button class="login-tab active" id="tabLogin" data-tab="login">Iniciar sesión</button>
+        <button class="login-tab" id="tabRegister" data-tab="register">Registrarse</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="login-panel" id="panelLogin">
+        <div class="login-avatar">
+            <svg viewBox="0 0 512 512" fill="currentColor" width="48" height="48"><path d="M384,281.6H128A102.41,102.41,0,0,0,25.6,384V512H486.4V384A102.41,102.41,0,0,0,384,281.6Zm76.8,204.8H51.2V384A76.79,76.79,0,0,1,128,307.2H384A76.79,76.79,0,0,1,460.8,384ZM256,256A128,128,0,1,0,128,128,128,128,0,0,0,256,256Zm0-230.4A102.4,102.4,0,1,1,153.6,128,102.41,102.41,0,0,1,256,25.6Z"/></svg>
+        </div>
+        <p class="login-welcome">Bienvenido de vuelta</p>
+        <form class="login-form" id="loginForm" novalidate>
+            <div class="lf-field">
+                <input type="email" id="lEmail" placeholder=" " autocomplete="email" required>
+                <label for="lEmail">E-mail</label>
+                <span class="lf-err" id="lEmailErr"></span>
+            </div>
+            <div class="lf-field">
+                <input type="password" id="lPass" placeholder=" " autocomplete="current-password" required>
+                <label for="lPass">Contraseña</label>
+                <button type="button" class="lf-eye" id="lPassToggle" aria-label="Mostrar contraseña">
+                    <svg id="eyeIcon" viewBox="0 0 576 512" fill="currentColor" width="16"><path d="M288 288a64 64 0 0 0 0-128c-1 0-1.88.24-2.85.29a47.5 47.5 0 0 1-60.86 60.86c0 1-.29 1.88-.29 2.85a64 64 0 0 0 64 64zm284.52-46.6C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19z"/></svg>
+                </button>
+                <span class="lf-err" id="lPassErr"></span>
+            </div>
+            <div class="lf-row-space">
+                <label class="lf-check">
+                    <input type="checkbox" id="lRemember"> <span class="lf-check-box"></span> Recordarme
+                </label>
+                <a href="#" class="lf-forgot" id="forgotLink">¿Olvidaste tu contraseña?</a>
+            </div>
+            <button type="submit" class="btn btn-primary w-full lf-submit" id="btnLogin">Iniciar sesión</button>
+            <div class="lf-divider"><span>o continuá con</span></div>
+            <a href="https://thefitcakefactory.mitiendanube.com/account/login/" target="_blank" rel="noopener" class="btn btn-tiendanube w-full lf-tn-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2.05V4.07C16.95 4.56 20 7.92 20 12C20 16.08 16.95 19.44 13 19.93V21.95C18.05 21.45 22 17.19 22 12C22 6.81 18.05 2.55 13 2.05M11 2.06C9.05 2.25 7.19 3 5.67 4.26L7.1 5.74C8.22 4.84 9.57 4.26 11 4.06V2.06M4.26 5.67C3 7.19 2.25 9.05 2.06 11H4.06C4.26 9.57 4.84 8.22 5.74 7.1L4.26 5.67M2.06 13C2.25 14.95 3 16.81 4.26 18.33L5.74 16.9C4.84 15.78 4.26 14.43 4.06 13H2.06M7.1 18.37L5.67 19.74C7.18 21 9.05 21.75 11 21.95V19.95C9.57 19.75 8.22 19.17 7.1 18.37M12 8L8 16H10.5L11 15H13L13.5 16H16L12 8M12 10.8L12.9 13H11.1L12 10.8Z"/></svg>
+                Ingresar con TiendaNube
+            </a>
+        </form>
+        <!-- Forgot password sub-panel -->
+        <div class="lf-forgot-panel" id="forgotPanel" style="display:none">
+            <p class="lf-forgot-desc">Ingresá tu e-mail y te enviamos un enlace para restablecer tu contraseña.</p>
+            <div class="lf-field">
+                <input type="email" id="lForgotEmail" placeholder=" " required>
+                <label for="lForgotEmail">E-mail</label>
+            </div>
+            <button class="btn btn-primary w-full" id="btnResetPass">Enviar enlace</button>
+            <button class="lf-back-btn" id="backToLogin">← Volver al inicio de sesión</button>
+            <p class="lf-reset-ok" id="resetOk" style="display:none">✅ ¡Revisá tu bandeja de entrada!</p>
+        </div>
+    </div>
+
+    <!-- REGISTER PANEL -->
+    <div class="login-panel" id="panelRegister" style="display:none">
+        <form class="login-form" id="registerForm" novalidate>
+            <div class="lf-field-row">
+                <div class="lf-field">
+                    <input type="text" id="rName" placeholder=" " autocomplete="given-name" required>
+                    <label for="rName">Nombre</label>
+                    <span class="lf-err" id="rNameErr"></span>
+                </div>
+                <div class="lf-field">
+                    <input type="text" id="rLastName" placeholder=" " autocomplete="family-name" required>
+                    <label for="rLastName">Apellido</label>
+                </div>
+            </div>
+            <div class="lf-field">
+                <input type="email" id="rEmail" placeholder=" " autocomplete="email" required>
+                <label for="rEmail">E-mail</label>
+                <span class="lf-err" id="rEmailErr"></span>
+            </div>
+            <div class="lf-field">
+                <input type="password" id="rPass" placeholder=" " autocomplete="new-password" required>
+                <label for="rPass">Contraseña</label>
+                <span class="lf-err" id="rPassErr"></span>
+                <!-- Strength bar -->
+                <div class="lf-strength" id="passStrength">
+                    <div class="lf-strength-bar" id="strengthBar"></div>
+                </div>
+                <span class="lf-strength-label" id="strengthLabel"></span>
+            </div>
+            <label class="lf-check">
+                <input type="checkbox" id="rTerms"> <span class="lf-check-box"></span>
+                Acepto los <a href="#" class="lf-link">Términos y condiciones</a>
+            </label>
+            <label class="lf-check" style="margin-top:8px">
+                <input type="checkbox" id="rNews" checked> <span class="lf-check-box"></span>
+                Recibir novedades y ofertas por e-mail
+            </label>
+            <button type="submit" class="btn btn-primary w-full lf-submit" id="btnRegister">Crear cuenta</button>
+        </form>
+    </div>
+
+    <!-- LOGGED-IN PANEL -->
+    <div class="login-panel" id="panelUser" style="display:none">
+        <div class="login-avatar">
+            <svg viewBox="0 0 512 512" fill="currentColor" width="48" height="48"><path d="M384,281.6H128A102.41,102.41,0,0,0,25.6,384V512H486.4V384A102.41,102.41,0,0,0,384,281.6Zm76.8,204.8H51.2V384A76.79,76.79,0,0,1,128,307.2H384A76.79,76.79,0,0,1,460.8,384ZM256,256A128,128,0,1,0,128,128,128,128,0,0,0,256,256Zm0-230.4A102.4,102.4,0,1,1,153.6,128,102.41,102.41,0,0,1,256,25.6Z"/></svg>
+        </div>
+        <p class="login-welcome" id="userGreeting">Hola, Usuario</p>
+        <div class="user-menu-list">
+            <a href="#" class="user-menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M14 6l-1-2H5v17h2v-7h5l1 2h7V6h-6zm4 8h-4l-1-2H7V6h5l1 2h5v6z"/></svg>
+                Mis pedidos
+            </a>
+            <a href="#" class="user-menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                Mi perfil
+            </a>
+            <a href="#" class="user-menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                Notificaciones
+            </a>
+            <a href="https://thefitcakefactory.mitiendanube.com/account/" target="_blank" rel="noopener" class="user-menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                Ver en TiendaNube
+            </a>
+        </div>
+        <button class="lf-logout-btn" id="btnLogout">Cerrar sesión</button>
+    </div>
+</aside>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+        <h2>Carrito de compras</h2>
+        <button class="cart-drawer-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+            <div class="cart-empty-icon">🛍️</div>
+            <p>Tu carrito está vacío</p>
+            <a href="#productos" class="btn btn-primary" id="cartContinue">Ver productos</a>
+        </div>
+        <div class="cart-items-list" id="cartItemsList"></div>
+    </div>
+    <div class="cart-drawer-footer" id="cartFooter" style="display:none">
+        <div class="cart-subtotal">
+            <span>Subtotal (sin envío):</span>
+            <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="cart-shipping-note">🚚 El envío se calcula al finalizar la compra</div>
+        <a href="checkout.html" class="btn btn-primary w-full cart-checkout-btn" id="checkoutBtn">Iniciar Compra</a>
+        <a href="https://thefitcakefactory.mitiendanube.com" target="_blank" rel="noopener" class="btn btn-tiendanube w-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M13 2.05V4.07C16.95 4.56 20 7.92 20 12C20 16.08 16.95 19.44 13 19.93V21.95C18.05 21.45 22 17.19 22 12C22 6.81 18.05 2.55 13 2.05M11 2.06C9.05 2.25 7.19 3 5.67 4.26L7.1 5.74C8.22 4.84 9.57 4.26 11 4.06V2.06M4.26 5.67C3 7.19 2.25 9.05 2.06 11H4.06C4.26 9.57 4.84 8.22 5.74 7.1L4.26 5.67M2.06 13C2.25 14.95 3 16.81 4.26 18.33L5.74 16.9C4.84 15.78 4.26 14.43 4.06 13H2.06M7.1 18.37L5.67 19.74C7.18 21 9.05 21.75 11 21.95V19.95C9.57 19.75 8.22 19.17 7.1 18.37M12 8L8 16H10.5L11 15H13L13.5 16H16L12 8M12 10.8L12.9 13H11.1L12 10.8Z"/></svg>
+            Comprar en TiendaNube
+        </a>
+        <button class="btn-link cart-continue-link" id="cartContinueShopping">Seguir comprando</button>
+    </div>
+</aside>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg">¡Agregado al carrito!</span>
+</div>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+    <p>Al navegar por este sitio <strong>aceptás el uso de cookies</strong> para agilizar tu experiencia de compra.</p>
+    <button class="btn btn-outline-white btn-sm" id="cookieAccept">Entendido</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

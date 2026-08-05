@@ -1,0 +1,725 @@
+﻿/* =====================================================
+   THE FIT CAKE FACTORY — checkout.css
+   Checkout page styles — dark premium
+   ===================================================== */
+
+:root {
+  --bg:          #111111;
+  --bg-2:        #1a1a1a;
+  --bg-3:        #222222;
+  --fg:          #ffffff;
+  --fg-muted:    #a1a1a1;
+  --fg-dim:      #555555;
+  --accent:      #904c1b;
+  --accent-2:    #b05e24;
+  --accent-warm: #fa8232;
+  --border:      #2e2e2e;
+  --border-2:    #3e291a;
+  --success:     #4bb98c;
+  --danger:      #dd7774;
+  --adbar-bg:    #3e291a;
+
+  --font-head:   'Inter', sans-serif;
+  --font-body:   'Inter', sans-serif;
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --transition:  all .22s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+input, select, textarea { font: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ===========================
+   LOGO SHARED STYLES
+   =========================== */
+.logo-the    { display:block; font-size:9px; letter-spacing:3px; color:var(--fg-muted); text-transform:uppercase; }
+.logo-fit    { display:block; font-size:15px; font-weight:700; letter-spacing:1px; color:var(--accent-warm); line-height:1; }
+.logo-factory{ display:block; font-size:9px; letter-spacing:3px; color:var(--fg-muted); text-transform:uppercase; }
+
+/* ===========================
+   HEADER
+   =========================== */
+.ck-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.ck-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ck-logo { display: flex; flex-direction: column; line-height: 1.1; }
+.ck-header-secure {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* ===========================
+   MAIN LAYOUT
+   =========================== */
+.ck-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ===========================
+   STEPS BREADCRUMB
+   =========================== */
+.ck-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 0;
+}
+.ck-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-dim);
+  min-width: 64px;
+}
+.ck-step span:last-child {
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+.ck-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-dim);
+  background: var(--bg);
+  transition: var(--transition);
+}
+.ck-step.done .ck-step-circle {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.ck-step.done span:last-child { color: var(--fg-muted); }
+
+.ck-step.active .ck-step-circle {
+  border-color: var(--accent-warm);
+  background: var(--bg-3);
+  color: var(--accent-warm);
+  box-shadow: 0 0 0 4px rgba(250,130,50,.15);
+}
+.ck-step.active span:last-child { color: var(--fg); font-weight: 600; }
+
+.ck-step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 20px;
+  transition: background .4s;
+}
+.ck-step-line.done { background: var(--accent); }
+
+/* ===========================
+   PANELS
+   =========================== */
+.ck-panel { animation: fadeIn .35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===========================
+   SECTIONS
+   =========================== */
+.ck-section {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 16px;
+}
+.ck-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-warm);
+  margin-bottom: 20px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   FORM FIELDS
+   =========================== */
+.ck-field-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.ck-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+.ck-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.ck-field input,
+.ck-field select {
+  width: 100%;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px 6px;
+  height: 52px;
+  color: var(--fg);
+  font-size: 15px;
+  outline: none;
+  transition: border-color .2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.ck-field input::placeholder { color: transparent; }
+.ck-field input:focus,
+.ck-field select:focus { border-color: var(--accent-warm); }
+.ck-field input:focus + label,
+.ck-field input:not(:placeholder-shown) + label,
+.ck-field select:focus + label,
+.ck-field.has-value label {
+  top: 8px;
+  font-size: 11px;
+  color: var(--accent-warm);
+}
+.ck-field label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-size: 15px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: top .2s, font-size .2s, color .2s;
+}
+.ck-field-select .select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--fg-muted);
+}
+
+/* ZIP field with "No sé mi CP" */
+.ck-field-zip { position: relative; }
+.ck-no-cp {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--accent-warm);
+  white-space: nowrap;
+  transition: color .2s;
+}
+.ck-no-cp:hover { color: var(--fg); }
+
+/* ===========================
+   CHECKBOX
+   =========================== */
+.ck-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--accent-warm);
+  user-select: none;
+  margin-top: 4px;
+}
+.ck-checkbox input { display: none; }
+.ck-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--accent);
+  background: var(--bg-3);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.ck-checkbox input:checked ~ .ck-checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.ck-checkbox input:checked ~ .ck-checkbox-box::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  display: block;
+}
+
+/* ===========================
+   RADIO OPTIONS
+   =========================== */
+.ck-radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: var(--transition);
+  background: var(--bg-3);
+}
+.ck-radio-option:hover { border-color: var(--accent); }
+.ck-radio-option input { display: none; }
+.ck-radio-option input:checked ~ .ck-radio-box {
+  border-color: var(--accent-warm);
+  background: var(--accent-warm);
+}
+.ck-radio-option input:checked ~ .ck-radio-box::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+}
+.ck-radio-option:has(input:checked) {
+  border-color: var(--accent-warm);
+  background: rgba(250,130,50,.05);
+}
+.ck-radio-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.ck-radio-info { flex: 1; }
+.ck-radio-name { display: block; font-size: 14px; font-weight: 500; color: var(--fg); }
+.ck-radio-price { display: block; font-size: 13px; color: var(--accent-warm); margin-top: 2px; }
+.ck-radio-sub { display: block; font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+
+/* ===========================
+   SHIPPING OPTIONS
+   =========================== */
+.ck-shipping-options { margin-top: 16px; animation: fadeIn .3s ease; }
+.ck-shipping-label { font-size: 12px; color: var(--fg-muted); margin-bottom: 10px; font-weight: 500; }
+.ck-zip-spinner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  padding: 12px 0;
+  animation: fadeIn .2s ease;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-warm);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===========================
+   PAYMENT METHODS
+   =========================== */
+.ck-payment-methods { display: flex; flex-direction: column; gap: 0; }
+.ck-payment-opt { margin-bottom: 10px; }
+.ck-card-logos { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.ck-card-logos img { height: 20px; border-radius: 3px; }
+.ck-card-text { font-size: 11px; color: var(--fg-muted); }
+.ck-card-form {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: -4px 0 12px 32px;
+  animation: fadeIn .25s ease;
+}
+
+/* ===========================
+   CONTINUE BUTTON
+   =========================== */
+.ck-btn-continue {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 16px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ck-btn-continue:hover {
+  background: var(--accent-2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(144,76,27,.45);
+}
+.ck-btn-continue:active { transform: translateY(0); }
+
+.ck-back-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  margin-top: 16px;
+  transition: color .2s;
+}
+.ck-back-step:hover { color: var(--fg); }
+
+/* ===========================
+   BACK LINK
+   =========================== */
+.ck-back-link {
+  margin-top: 20px;
+  text-align: center;
+}
+.ck-back-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--fg-muted);
+  transition: color .2s;
+}
+.ck-back-link a:hover { color: var(--fg); }
+
+/* ===========================
+   TIENDANUBE ALTERNATIVE
+   =========================== */
+.ck-tiendanube-alt {
+  margin-top: 28px;
+  padding: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.ck-tiendanube-alt p {
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin-bottom: 14px;
+}
+.ck-btn-tiendanube {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--adbar-bg);
+  border: 1px solid var(--accent);
+  color: var(--accent-warm);
+  padding: 11px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.ck-btn-tiendanube:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(144,76,27,.4);
+}
+
+/* TiendaNube banner inside Pago panel */
+.ck-tiendanube-banner {
+  background: var(--adbar-bg);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ck-tn-banner-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+}
+.ck-tn-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.ck-tn-banner-btn:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+.ck-pago-actions { display: flex; flex-direction: column; gap: 8px; }
+
+/* ===========================
+   CONFIRMATION
+   =========================== */
+.ck-confirm-box {
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 64px 48px;
+  text-align: center;
+  animation: fadeIn .5s ease;
+}
+.ck-confirm-icon { font-size: 56px; margin-bottom: 24px; }
+.ck-confirm-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-warm);
+  margin-bottom: 12px;
+}
+.ck-confirm-sub { font-size: 15px; color: var(--fg-muted); margin-bottom: 16px; }
+.ck-confirm-code { font-size: 14px; color: var(--fg-muted); }
+.ck-confirm-code strong { color: var(--fg); }
+
+/* ===========================
+   ORDER SUMMARY SIDEBAR
+   =========================== */
+.ck-summary-box {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: sticky;
+  top: 96px;
+}
+
+.ck-summary-items {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+/* Summary item */
+.ck-summary-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+.ck-summary-item + .ck-summary-item { border-top: 1px solid var(--border); margin-top: 8px; }
+.ck-item-img-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.ck-item-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-3);
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  overflow: hidden;
+}
+.ck-item-qty-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  background: var(--fg-muted);
+  color: var(--bg);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ck-item-info { flex: 1; min-width: 0; }
+.ck-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-item-variant { font-size: 11px; color: var(--fg-muted); margin-top: 2px; }
+.ck-item-price { font-size: 14px; font-weight: 600; color: var(--fg); }
+.ck-item-compare { font-size: 11px; color: var(--fg-dim); text-decoration: line-through; margin-right: 4px; }
+
+/* Coupon */
+.ck-coupon-row { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+.ck-coupon-wrap {
+  display: flex;
+  gap: 8px;
+}
+.ck-coupon-wrap input {
+  flex: 1;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--fg);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s;
+}
+.ck-coupon-wrap input:focus { border-color: var(--accent-warm); }
+.ck-coupon-wrap input::placeholder { color: var(--fg-dim); }
+.ck-coupon-btn {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.ck-coupon-btn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+.ck-coupon-ok { font-size: 13px; color: var(--success); font-weight: 500; }
+
+/* Totals */
+.ck-summary-totals { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.ck-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--fg-muted);
+  margin-bottom: 10px;
+}
+.ck-total-row:last-child { margin-bottom: 0; }
+.ck-discount-row span { color: var(--success); }
+.ck-grand-total {
+  font-size: 18px;
+  color: var(--fg);
+  font-weight: 700;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+.ck-grand-total strong { font-size: 22px; color: var(--fg); }
+
+/* Secure badges */
+.ck-secure-badges {
+  padding: 16px 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ck-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--fg-dim);
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+.ck-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  margin-top: 48px;
+}
+.ck-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--fg-dim);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ck-footer-inner a { color: var(--fg-muted); transition: color .2s; }
+.ck-footer-inner a:hover { color: var(--fg); }
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 900px) {
+  .ck-main {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+    gap: 32px;
+  }
+  .ck-summary-col { order: -1; }
+  .ck-summary-box { position: static; }
+  .ck-summary-items { max-height: 200px; }
+  .ck-header-inner { padding: 14px 16px; }
+  .ck-tiendanube-banner { flex-direction: column; text-align: center; }
+  .ck-tn-banner-content { flex-direction: column; align-items: center; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .ck-section { padding: 20px 16px; }
+  .ck-steps { gap: 0; }
+  .ck-step span:last-child { font-size: 10px; }
+  .ck-step-circle { width: 26px; height: 26px; font-size: 10px; }
+  .ck-confirm-box { padding: 40px 20px; }
+  .ck-field-row { grid-template-columns: 1fr; }
+  .ck-footer-inner { justify-content: center; text-align: center; }
+  .ck-footer-inner a { display: block; width: 100%; margin-bottom: 4px; }
+}

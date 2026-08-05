@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout · The Fit Cake Factory</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<!-- ============ HEADER CHECKOUT ============ -->
+<header class="ck-header">
+    <div class="ck-header-inner">
+        <a href="index.html" class="ck-logo" aria-label="Volver a la tienda">
+            <span class="logo-the">The</span>
+            <span class="logo-fit">FIT CAKE</span>
+            <span class="logo-factory">FACTORY</span>
+        </a>
+        <div class="ck-header-secure">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity:.5"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.91-2.62 7.49-6 8.93C8.62 18.49 6 14.91 6 11V7.67L12 5z"/></svg>
+            Compra segura
+        </div>
+    </div>
+</header>
+
+<!-- ============ MAIN CHECKOUT LAYOUT ============ -->
+<main class="ck-main">
+
+    <!-- ─── LEFT: Checkout Form ─── -->
+    <section class="ck-form-col">
+
+        <!-- Breadcrumb Steps -->
+        <nav class="ck-steps" aria-label="Pasos del checkout">
+            <div class="ck-step done">
+                <div class="ck-step-circle">
+                    <svg width="14" height="14" viewBox="0 0 512 512" fill="currentColor"><path d="M197.3,402.1l-109.9-109.9c-10-10-10-26.21,0-36.2h0c10-10,26.21-10,36.2,0l73.69,73.69c10,10,26.21,10,36.2,0L460.8,102.4c10-10,26.21-10,36.2,0h0c10,10,10,26.21,0,36.2L197.3,402.1Z"/></svg>
+                </div>
+                <span>Carrito</span>
+            </div>
+            <div class="ck-step-line"></div>
+            <div class="ck-step active" id="stepEntrega">
+                <div class="ck-step-circle"><span>Tú</span></div>
+                <span>Entrega</span>
+            </div>
+            <div class="ck-step-line"></div>
+            <div class="ck-step" id="stepPago">
+                <div class="ck-step-circle">
+                    <svg width="14" height="14" viewBox="0 0 512 512" fill="currentColor"><path d="M426.67,102.4H85.33a28.44,28.44,0,0,0-28.44,28.44V381.16A28.44,28.44,0,0,0,85.33,409.6H426.67a28.44,28.44,0,0,0,28.44-28.44V130.84A28.44,28.44,0,0,0,426.67,102.4Zm22.75,278.76a22.76,22.76,0,0,1-22.75,22.75H85.33a22.76,22.76,0,0,1-22.75-22.75V202H449.42Zm0-184.89H62.58V130.84a22.76,22.76,0,0,1,22.75-22.75H426.67a22.76,22.76,0,0,1,22.75,22.75Z"/></svg>
+                </div>
+                <span>Pago</span>
+            </div>
+        </nav>
+
+        <!-- ─── STEP 1: Entrega ─── -->
+        <div class="ck-panel" id="panelEntrega">
+
+            <!-- Datos de contacto -->
+            <div class="ck-section">
+                <h2 class="ck-section-title">Datos de contacto</h2>
+                <div class="ck-field-group">
+                    <div class="ck-field">
+                        <input type="email" id="ckEmail" placeholder="E-mail" autocomplete="email" required>
+                        <label for="ckEmail">E-mail</label>
+                    </div>
+                </div>
+                <label class="ck-checkbox">
+                    <input type="checkbox" id="ckNewsletter" checked>
+                    <span class="ck-checkbox-box"></span>
+                    <span>Quiero recibir ofertas y novedades por e-mail</span>
+                </label>
+            </div>
+
+            <!-- Entrega -->
+            <div class="ck-section">
+                <h2 class="ck-section-title">Entrega</h2>
+                <div class="ck-field-group">
+                    <div class="ck-field ck-field-zip">
+                        <input type="tel" id="ckZip" placeholder="Código Postal" autocomplete="postal-code" maxlength="8" required>
+                        <label for="ckZip">Código Postal</label>
+                        <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener" class="ck-no-cp">No sé mi CP</a>
+                    </div>
+                </div>
+
+                <!-- Shipping options (appear after zip) -->
+                <div class="ck-shipping-options" id="shippingOptions" style="display:none">
+                    <p class="ck-shipping-label">Medios de envío disponibles:</p>
+                    <label class="ck-radio-option" id="shippingStandard">
+                        <input type="radio" name="shipping" value="standard" checked>
+                        <span class="ck-radio-box"></span>
+                        <div class="ck-radio-info">
+                            <span class="ck-radio-name">Envío estándar · 2 a 3 días hábiles</span>
+                            <span class="ck-radio-price" id="shippingCost">Calculando...</span>
+                        </div>
+                    </label>
+                    <label class="ck-radio-option" id="shippingSameDay">
+                        <input type="radio" name="shipping" value="sameday">
+                        <span class="ck-radio-box"></span>
+                        <div class="ck-radio-info">
+                            <span class="ck-radio-name">Envío en el día ❄️ (solo congelados)</span>
+                            <span class="ck-radio-price">$3.500</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="ck-zip-spinner" id="zipSpinner" style="display:none">
+                    <div class="spinner"></div>
+                    <span>Calculando envío...</span>
+                </div>
+            </div>
+
+            <!-- Continue Button -->
+            <button class="ck-btn-continue" id="btnContinuar">CONTINUAR</button>
+
+            <!-- Back link -->
+            <div class="ck-back-link">
+                <a href="index.html">
+                    <svg width="12" height="12" viewBox="0 0 256 512" fill="currentColor"><path d="M210.72,256,15,60.25l18.11-18.1L246.93,256,33.08,469.85,15,451.75Z" transform="scale(-1,1) translate(-256,0)"/></svg>
+                    Volver a la tienda
+                </a>
+            </div>
+
+            <!-- TiendaNube alternative -->
+            <div class="ck-tiendanube-alt">
+                <p>¿Preferís comprar directamente en TiendaNube?</p>
+                <a href="https://thefitcakefactory.mitiendanube.com" target="_blank" rel="noopener" class="ck-btn-tiendanube">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2.05V4.07C16.95 4.56 20 7.92 20 12C20 16.08 16.95 19.44 13 19.93V21.95C18.05 21.45 22 17.19 22 12C22 6.81 18.05 2.55 13 2.05M11 2.06C9.05 2.25 7.19 3 5.67 4.26L7.1 5.74C8.22 4.84 9.57 4.26 11 4.06V2.06M4.26 5.67C3 7.19 2.25 9.05 2.06 11H4.06C4.26 9.57 4.84 8.22 5.74 7.1L4.26 5.67M2.06 13C2.25 14.95 3 16.81 4.26 18.33L5.74 16.9C4.84 15.78 4.26 14.43 4.06 13H2.06M7.1 18.37L5.67 19.74C7.18 21 9.05 21.75 11 21.95V19.95C9.57 19.75 8.22 19.17 7.1 18.37M12 8L8 16H10.5L11 15H13L13.5 16H16L12 8M12 10.8L12.9 13H11.1L12 10.8Z"/></svg>
+                    Ir a TiendaNube
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- ─── STEP 2: Pago ─── -->
+        <div class="ck-panel" id="panelPago" style="display:none">
+            <div class="ck-section">
+                <h2 class="ck-section-title">Método de pago</h2>
+
+                <div class="ck-payment-methods">
+                    <label class="ck-radio-option ck-payment-opt">
+                        <input type="radio" name="payment" value="card" checked>
+                        <span class="ck-radio-box"></span>
+                        <div class="ck-radio-info">
+                            <span class="ck-radio-name">Tarjeta de crédito / débito</span>
+                            <div class="ck-card-logos">
+                                <img src="https://acdn-us.mitiendanube.com/assets/common/img/logos/payment/new_logos_payment/visa@2x.png" alt="Visa" height="20" onerror="this.style.display='none'">
+                                <img src="https://acdn-us.mitiendanube.com/assets/common/img/logos/payment/new_logos_payment/mastercard@2x.png" alt="Mastercard" height="20" onerror="this.style.display='none'">
+                                <span class="ck-card-text">VISA · MC · AMEX</span>
+                            </div>
+                        </div>
+                    </label>
+
+                    <div class="ck-card-form" id="cardForm">
+                        <div class="ck-field-group">
+                            <div class="ck-field">
+                                <input type="text" id="ckCardNumber" placeholder="Número de tarjeta" maxlength="19" inputmode="numeric">
+                                <label for="ckCardNumber">Número de tarjeta</label>
+                            </div>
+                        </div>
+                        <div class="ck-field-row">
+                            <div class="ck-field">
+                                <input type="text" id="ckCardExpiry" placeholder="MM / AA" maxlength="7">
+                                <label for="ckCardExpiry">Vencimiento</label>
+                            </div>
+                            <div class="ck-field">
+                                <input type="text" id="ckCardCvv" placeholder="CVV" maxlength="4" inputmode="numeric">
+                                <label for="ckCardCvv">CVV</label>
+                            </div>
+                        </div>
+                        <div class="ck-field-group">
+                            <div class="ck-field">
+                                <input type="text" id="ckCardName" placeholder="Nombre en la tarjeta" autocomplete="cc-name">
+                                <label for="ckCardName">Nombre del titular</label>
+                            </div>
+                        </div>
+                        <div class="ck-field-group">
+                            <div class="ck-field ck-field-select">
+                                <select id="ckInstallments">
+                                    <option value="1">1 cuota sin interés</option>
+                                    <option value="3">3 cuotas con interés</option>
+                                    <option value="6">6 cuotas con interés</option>
+                                    <option value="12">12 cuotas con interés</option>
+                                </select>
+                                <label for="ckInstallments">Cuotas</label>
+                                <svg class="select-arrow" width="12" height="12" viewBox="0 0 256 512" fill="currentColor"><path d="M210.72,256,15,60.25l18.11-18.1L246.93,256,33.08,469.85,15,451.75Z" transform="rotate(90,128,256)"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="ck-radio-option ck-payment-opt">
+                        <input type="radio" name="payment" value="transfer">
+                        <span class="ck-radio-box"></span>
+                        <div class="ck-radio-info">
+                            <span class="ck-radio-name">Transferencia bancaria / CBU</span>
+                            <span class="ck-radio-sub">Sin interés · Precio con descuento</span>
+                        </div>
+                    </label>
+
+                    <label class="ck-radio-option ck-payment-opt">
+                        <input type="radio" name="payment" value="cash">
+                        <span class="ck-radio-box"></span>
+                        <div class="ck-radio-info">
+                            <span class="ck-radio-name">Efectivo / Mercado Pago</span>
+                            <span class="ck-radio-sub">Pagás al retirar o al recibir</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TiendaNube banner en pago -->
+            <div class="ck-tiendanube-banner">
+                <div class="ck-tn-banner-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-warm);flex-shrink:0"><path d="M13 2.05V4.07C16.95 4.56 20 7.92 20 12C20 16.08 16.95 19.44 13 19.93V21.95C18.05 21.45 22 17.19 22 12C22 6.81 18.05 2.55 13 2.05M11 2.06C9.05 2.25 7.19 3 5.67 4.26L7.1 5.74C8.22 4.84 9.57 4.26 11 4.06V2.06M4.26 5.67C3 7.19 2.25 9.05 2.06 11H4.06C4.26 9.57 4.84 8.22 5.74 7.1L4.26 5.67M2.06 13C2.25 14.95 3 16.81 4.26 18.33L5.74 16.9C4.84 15.78 4.26 14.43 4.06 13H2.06M7.1 18.37L5.67 19.74C7.18 21 9.05 21.75 11 21.95V19.95C9.57 19.75 8.22 19.17 7.1 18.37M12 8L8 16H10.5L11 15H13L13.5 16H16L12 8M12 10.8L12.9 13H11.1L12 10.8Z"/></svg>
+                    <div>
+                        <p style="font-weight:600;font-size:14px;margin-bottom:4px">¿Querés más opciones de pago?</p>
+                        <p style="font-size:12px;color:var(--fg-muted)">En nuestra tienda oficial tenés Mercado Pago, Naranja X y más métodos disponibles.</p>
+                    </div>
+                </div>
+                <a href="https://thefitcakefactory.mitiendanube.com" target="_blank" rel="noopener" class="ck-tn-banner-btn">
+                    Ir a TiendaNube
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                </a>
+            </div>
+
+            <div class="ck-pago-actions">
+                <button class="ck-btn-continue" id="btnPagar">CONFIRMAR PEDIDO</button>
+                <button class="ck-back-step" id="btnBackToEntrega">
+                    <svg width="12" height="12" viewBox="0 0 256 512" fill="currentColor"><path d="M210.72,256,15,60.25l18.11-18.1L246.93,256,33.08,469.85,15,451.75Z" transform="scale(-1,1) translate(-256,0)"/></svg>
+                    Volver a datos de entrega
+                </button>
+            </div>
+        </div>
+
+        <!-- ─── STEP 3: Confirmación ─── -->
+        <div class="ck-panel" id="panelConfirm" style="display:none">
+            <div class="ck-confirm-box">
+                <div class="ck-confirm-icon">✅</div>
+                <h2 class="ck-confirm-title">¡Pedido confirmado!</h2>
+                <p class="ck-confirm-sub">Te enviamos los detalles a tu e-mail.</p>
+                <p class="ck-confirm-code">Número de pedido: <strong id="orderNumber">#FCF-0001</strong></p>
+                <a href="index.html" class="ck-btn-continue" style="display:inline-flex;text-decoration:none;margin-top:24px">Volver a la tienda</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ─── RIGHT: Order Summary ─── -->
+    <aside class="ck-summary-col">
+        <div class="ck-summary-box">
+
+            <!-- Product list -->
+            <div class="ck-summary-items" id="summaryItems">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Coupon -->
+            <div class="ck-coupon-row">
+                <div class="ck-coupon-wrap" id="couponWrap">
+                    <input type="text" id="couponInput" placeholder="Código de descuento">
+                    <button class="ck-coupon-btn" id="couponBtn">Aplicar</button>
+                </div>
+                <p class="ck-coupon-ok" id="couponOk" style="display:none">✅ Cupón aplicado</p>
+            </div>
+
+            <!-- Totals -->
+            <div class="ck-summary-totals">
+                <div class="ck-total-row">
+                    <span>Subtotal</span>
+                    <span id="summarySubtotal">$0</span>
+                </div>
+                <div class="ck-total-row" id="shippingRow" style="display:none">
+                    <span>Envío</span>
+                    <span id="summaryShipping">$0</span>
+                </div>
+                <div class="ck-total-row ck-discount-row" id="discountRow" style="display:none">
+                    <span>Descuento</span>
+                    <span id="summaryDiscount" style="color:var(--success)">-$0</span>
+                </div>
+                <div class="ck-total-row ck-grand-total">
+                    <span>Total</span>
+                    <strong id="summaryTotal">$0</strong>
+                </div>
+            </div>
+
+            <!-- Secure badges -->
+            <div class="ck-secure-badges">
+                <div class="ck-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                    Pago seguro SSL
+                </div>
+                <div class="ck-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                    Datos protegidos
+                </div>
+            </div>
+        </div>
+    </aside>
+
+</main>
+
+<!-- ============ FOOTER CHECKOUT ============ -->
+<footer class="ck-footer">
+    <div class="ck-footer-inner">
+        <a href="index.html">← Volver a la tienda</a>
+        <span>© 2024 Thefitcakefactory</span>
+        <span>Hecho con ❤️ en Buenos Aires</span>
+    </div>
+</footer>
+
+<script src="checkout.js"></script>
+</body>
+</html>

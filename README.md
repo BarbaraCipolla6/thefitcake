@@ -161,7 +161,7 @@ Todos los valores visuales estan centralizados en `:root`. Cambiar el tema requi
 ```bash
 # 1. Inicializar repo
 git init
-git remote add origin https://github.com/usuario/brava-glutenfree.git
+git remote add origin https://github.com/BarbaraCipolla6/brava-glutenfree.git
 
 # 2. Commit inicial
 git add .
